@@ -75,7 +75,13 @@ fn get_filename_from_front_matter(front_matter: &str) -> Result<Option<&str>, Di
     }
     let diff_binary_file = Regex::new(r"(?m)^Binary\sfiles\s")?;
     let diff_mode_only = Regex::new(r"(?x)\Aold\ mode\ [0-7]{6}\r?\nnew\ mode\ [0-7]{6}\r?\n?\z")?;
-    if diff_mode_only.is_match(front_matter) || diff_binary_file.is_match(front_matter) {
+    // A new empty file has no `---`/`+++` lines and no hunks (and no lines to check).
+    let diff_empty_new_file =
+        Regex::new(r"(?x)\Anew\ file\ mode\ [0-7]{6}\r?\nindex\ [0-9a-f]+\.\.[0-9a-f]+\r?\n?\z")?;
+    if diff_mode_only.is_match(front_matter)
+        || diff_empty_new_file.is_match(front_matter)
+        || diff_binary_file.is_match(front_matter)
+    {
         return Ok(None);
     }
     Err(DiffError::MalformedDiffError(front_matter.to_string()))
@@ -291,6 +297,34 @@ rename to /tests/demo/some source.c
                 diff --git a/script.sh b/script.sh\n\
                 old mode 100644\n\
                 new mode 100755\n";
+
+    // `git diff --staged` after `touch empty.cpp && git add empty.cpp`
+    const EMPTY_NEW_FILE_DIFF: &str = "diff --git a/empty.cpp b/empty.cpp\n\
+                new file mode 100644\n\
+                index 0000000..e69de29\n\
+                diff --git a/src/demo.cpp b/src/demo.cpp\n\
+                --- a/src/demo.cpp\n\
+                +++ b/src/demo.cpp\n\
+                @@ -1,0 +2 @@\n\
+                +int added;\n";
+
+    #[test]
+    fn parse_empty_new_file() {
+        for lines_changed_only in [
+            LinesChangedOnly::Off,
+            LinesChangedOnly::Diff,
+            LinesChangedOnly::On,
+        ] {
+            let files = parse_diff(
+                EMPTY_NEW_FILE_DIFF,
+                &FileFilter::new(&[], &["cpp"], None),
+                &lines_changed_only,
+            )
+            .unwrap();
+            assert!(!files.contains_key("empty.cpp"));
+            assert!(files.get("src/demo.cpp").unwrap().is_line_in_diff(&2));
+        }
+    }
 
     #[test]
     fn parse_ignored_diff() {
