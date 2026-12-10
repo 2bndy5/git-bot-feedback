@@ -220,6 +220,7 @@ async fn setup_and_run(lib_root: &Path, test_params: &TestParams) {
     if test_params.event_t == EventType::PullRequest
         && !test_params.no_token
         && !test_params.is_locked
+        && !test_params.is_draft
         && !test_params.is_closed
     {
         // paginated GraphQL query for review threads
@@ -318,6 +319,7 @@ async fn setup_and_run(lib_root: &Path, test_params: &TestParams) {
         && !test_params.bad_existing_comments
         && !test_params.no_token
         && !test_params.is_locked
+        && !test_params.is_draft
         && !test_params.is_closed
     {
         for id in &test_control_vars.outdated_comment_ids {

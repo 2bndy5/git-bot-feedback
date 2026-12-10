@@ -303,7 +303,8 @@ impl RestApiClient for GithubApiClient {
 
     async fn cull_pr_reviews(&mut self, options: &mut ReviewOptions) -> Result<(), ClientError> {
         if let Some(pr_info) = self.pull_request.as_ref() {
-            if pr_info.locked
+            if (!options.allow_draft && pr_info.draft)
+                || pr_info.locked
                 || (!options.allow_closed && pr_info.state == PullRequestState::Closed)
             {
                 return Ok(());

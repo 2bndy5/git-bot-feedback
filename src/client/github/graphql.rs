@@ -144,7 +144,7 @@ pub struct QueryResponseReviewThreadComment {
     pub path: String,
     pub line: Option<i64>,
     pub start_line: Option<i64>,
-    pub original_line: i64,
+    pub original_line: Option<i64>,
     pub original_start_line: Option<i64>,
     pub pull_request_review: QueryResponsePrReview,
 }
@@ -334,7 +334,7 @@ impl GithubApiClient {
             let mut keep_thread = false; // should we `keep` the whole thread?
             for comment in &thread.comments {
                 let line_start = comment.start_line.or(comment.original_start_line);
-                let line_end = comment.line.unwrap_or(comment.original_line);
+                let line_end = comment.line.or(comment.original_line);
                 let mut keep = false; // should we `keep` the review comment?
                 for suggestion in options.comments.iter() {
                     let proposed_comment =
@@ -345,14 +345,14 @@ impl GithubApiClient {
                         };
                     if suggestion.path == comment.path
                         && suggestion.line_start.map(|i| i as i64) == line_start
-                        && suggestion.line_end as i64 == line_end
+                        && line_end == Some(suggestion.line_end as i64)
                         && proposed_comment == comment.body
                         && !thread.info.is_resolved
                         && !thread.info.is_collapsed
                         && !comment.pull_request_review.is_minimized
                     {
                         log::info!(
-                            "Using existing review comment: path='{}', line_start='{line_start:?}', line_end='{line_end}'",
+                            "Using existing review comment: path='{}', line_start='{line_start:?}', line_end='{line_end:?}'",
                             comment.path,
                         );
                         reused_reviews.push(comment.pull_request_review.id.clone());
@@ -505,5 +505,31 @@ impl GithubApiClient {
             }
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::QueryResponseReviewThreadComment;
+
+    #[test]
+    fn deserializes_file_level_review_comment() {
+        let payload = serde_json::json!({
+            "id": "comment-id",
+            "body": "file-level comment",
+            "path": "src/lib.rs",
+            "line": null,
+            "startLine": null,
+            "originalLine": null,
+            "originalStartLine": null,
+            "pullRequestReview": {
+                "id": "review-id",
+                "isMinimized": false
+            }
+        });
+
+        let comment: QueryResponseReviewThreadComment =
+            serde_json::from_value(payload).unwrap();
+        assert_eq!(comment.original_line, None);
     }
 }
