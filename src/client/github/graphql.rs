@@ -122,6 +122,19 @@ pub struct ReviewThread {
     pub comments: Vec<QueryResponseReviewThreadComment>,
 }
 
+fn review_line_fields_match(
+    existing_start: Option<i64>,
+    existing_end: Option<i64>,
+    proposed_start: Option<i64>,
+    proposed_end: i64,
+) -> bool {
+    if existing_start.is_none() && existing_end.is_none() {
+        true
+    } else {
+        proposed_start == existing_start && Some(proposed_end) == existing_end
+    }
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct PageInfo {
@@ -344,17 +357,28 @@ impl GithubApiClient {
                             format!("{}{}", options.marker, suggestion.comment)
                         };
                     if suggestion.path == comment.path
-                        && suggestion.line_start.map(|i| i as i64) == line_start
-                        && line_end == Some(suggestion.line_end as i64)
+                        && review_line_fields_match(
+                            line_start,
+                            line_end,
+                            suggestion.line_start.map(|i| i as i64),
+                            suggestion.line_end as i64,
+                        )
                         && proposed_comment == comment.body
                         && !thread.info.is_resolved
                         && !thread.info.is_collapsed
                         && !comment.pull_request_review.is_minimized
                     {
-                        log::info!(
-                            "Using existing review comment: path='{}', line_start='{line_start:?}', line_end='{line_end:?}'",
-                            comment.path,
-                        );
+                        let mut location = format!("path='{}'", comment.path);
+                        if let Some(line_start) = line_start {
+                            location.push_str(format!(", line_start='{line_start}'").as_str());
+                        }
+                        match line_end {
+                            Some(line_end) => {
+                                location.push_str(format!(", line_end='{line_end}'").as_str());
+                            }
+                            None => location.push_str(", line_end=<none>"),
+                        }
+                        log::info!("Using existing review comment: {location}",);
                         reused_reviews.push(comment.pull_request_review.id.clone());
                         existing_review_comments.insert(suggestion.clone());
                         keep = true;
@@ -510,7 +534,7 @@ impl GithubApiClient {
 
 #[cfg(test)]
 mod tests {
-    use super::QueryResponseReviewThreadComment;
+    use super::{QueryResponseReviewThreadComment, review_line_fields_match};
 
     #[test]
     fn deserializes_file_level_review_comment() {
@@ -534,5 +558,17 @@ mod tests {
         if let Some(comment) = comment {
             assert_eq!(comment.original_line, None);
         }
+    }
+
+    #[test]
+    fn matches_file_level_review_comment_without_line_numbers() {
+        assert!(review_line_fields_match(None, None, Some(42), 42));
+        assert!(review_line_fields_match(None, None, None, 42));
+    }
+
+    #[test]
+    fn matches_line_scoped_review_comment_by_line_numbers() {
+        assert!(review_line_fields_match(Some(40), Some(42), Some(40), 42));
+        assert!(!review_line_fields_match(Some(40), Some(42), Some(40), 41));
     }
 }
