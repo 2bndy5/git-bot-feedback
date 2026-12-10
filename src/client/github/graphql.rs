@@ -528,8 +528,11 @@ mod tests {
             }
         });
 
-        let comment: QueryResponseReviewThreadComment =
-            serde_json::from_value(payload).unwrap();
-        assert_eq!(comment.original_line, None);
+        let comment: Option<QueryResponseReviewThreadComment> =
+            serde_json::from_value(payload).ok();
+        assert!(comment.is_some());
+        if let Some(comment) = comment {
+            assert_eq!(comment.original_line, None);
+        }
     }
 }
