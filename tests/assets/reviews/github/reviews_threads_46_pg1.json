@@ -289,6 +289,33 @@
                   "hasNextPage": false
                 }
               }
+            },
+            {
+              "id": "thread_file_level",
+              "isResolved": false,
+              "isCollapsed": false,
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "thread_file_level_comment_0",
+                    "subjectType": "FILE",
+                    "body": "<!-- git-bot-feedback -->\nreused bot comment",
+                    "path": "src/file_level.cpp",
+                    "line": null,
+                    "startLine": null,
+                    "originalLine": null,
+                    "originalStartLine": null,
+                    "pullRequestReview": {
+                      "id": "reuse_file_level_review",
+                      "isMinimized": false
+                    }
+                  }
+                ],
+                "pageInfo": {
+                  "endCursor": null,
+                  "hasNextPage": false
+                }
+              }
             }
           ],
           "pageInfo": {

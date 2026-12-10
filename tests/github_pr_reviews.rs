@@ -102,8 +102,8 @@ impl TestControlVars {
                             .map(|i| i as u32),
                         line_end: comment["originalLine"]
                             .as_i64()
-                            .unwrap_or(comment["line"].as_i64().unwrap())
-                            as u32,
+                            .or(comment["line"].as_i64())
+                            .unwrap_or(42) as u32,
                         path: comment["path"].as_str().unwrap().to_string(),
                     });
                     self.reused_comment_ids.push(comment_id);
