@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 <!-- markdownlint-disable MD024 -->
 
+## [git-bot-feedback-py/v0.6.6] - 2026-12-11
+
+### <!-- 4 --> 🛠️ Fixed
+
+- Skip a new empty file in a diff by @shenxianpeng in [#180](https://github.com/2bndy5/git-bot-feedback/pull/180)
+- Handle file-level comments in GitHub PR review culling by @2bndy5 in [#182](https://github.com/2bndy5/git-bot-feedback/pull/182)
+
+### <!-- 6 --> 📦 Dependency updates
+
+- Bump version to git-bot-feedback/v0.12.6 by @2bndy5 in [`75c5a7a`](https://github.com/2bndy5/git-bot-feedback/commit/75c5a7ab1ffea9f610406191531bc783e312431c)
+
+[git-bot-feedback-py/v0.6.6]: https://github.com/2bndy5/git-bot-feedback/compare/git-bot-feedback-py/v0.6.5...git-bot-feedback-py/v0.6.6
+
+Full commit diff: [`git-bot-feedback-py/v0.6.5...git-bot-feedback-py/v0.6.6`][git-bot-feedback-py/v0.6.6]
+
 ## [git-bot-feedback-py/v0.6.5] - 2026-11-23
 
 ### <!-- 4 --> 🛠️ Fixed
@@ -16,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### <!-- 6 --> 📦 Dependency updates
 
 - Bump version to git-bot-feedback/v0.12.5 by @2bndy5 in [`fa7854b`](https://github.com/2bndy5/git-bot-feedback/commit/fa7854bf59a738ffdcf7f7d94b4ba43db325fc39)
+- Bump version to git-bot-feedback-py/v0.6.5 by @2bndy5 in [`7ca3e76`](https://github.com/2bndy5/git-bot-feedback/commit/7ca3e76b449197d07871e21233ae80874bb2034a)
 
 [git-bot-feedback-py/v0.6.5]: https://github.com/2bndy5/git-bot-feedback/compare/git-bot-feedback-py/v0.6.4...git-bot-feedback-py/v0.6.5
 
