@@ -94,16 +94,19 @@ impl TestControlVars {
                 }
                 let comment_id = comment["id"].as_str().unwrap().to_string();
                 if body.ends_with("reused bot comment") {
+                    let Some(line_end) = comment["originalLine"]
+                        .as_i64()
+                        .or(comment["line"].as_i64())
+                    else {
+                        continue;
+                    };
                     self.new_review_comments.push(ReviewComment {
                         comment: body.strip_prefix(MARKER).unwrap().to_string(),
                         line_start: comment["originalStartLine"]
                             .as_i64()
                             .or(comment["startLine"].as_i64())
                             .map(|i| i as u32),
-                        line_end: comment["originalLine"]
-                            .as_i64()
-                            .or(comment["line"].as_i64())
-                            .unwrap_or(42) as u32,
+                        line_end: line_end as u32,
                         path: comment["path"].as_str().unwrap().to_string(),
                     });
                     self.reused_comment_ids.push(comment_id);

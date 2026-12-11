@@ -128,11 +128,7 @@ fn review_line_fields_match(
     proposed_start: Option<i64>,
     proposed_end: i64,
 ) -> bool {
-    if existing_start.is_none() && existing_end.is_none() {
-        true
-    } else {
-        proposed_start == existing_start && Some(proposed_end) == existing_end
-    }
+    existing_end.is_some() && proposed_start == existing_start && Some(proposed_end) == existing_end
 }
 
 #[derive(Debug, Deserialize)]
@@ -562,8 +558,8 @@ mod tests {
 
     #[test]
     fn matches_file_level_review_comment_without_line_numbers() {
-        assert!(review_line_fields_match(None, None, Some(42), 42));
-        assert!(review_line_fields_match(None, None, None, 42));
+        assert!(!review_line_fields_match(None, None, Some(42), 42));
+        assert!(!review_line_fields_match(None, None, None, 42));
     }
 
     #[test]

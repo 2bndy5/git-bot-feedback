@@ -299,7 +299,7 @@
                   {
                     "id": "thread_file_level_comment_0",
                     "subjectType": "FILE",
-                    "body": "<!-- git-bot-feedback -->\nreused bot comment",
+                    "body": "file-level review comment",
                     "path": "src/file_level.cpp",
                     "line": null,
                     "startLine": null,
