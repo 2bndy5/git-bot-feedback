@@ -94,16 +94,19 @@ impl TestControlVars {
                 }
                 let comment_id = comment["id"].as_str().unwrap().to_string();
                 if body.ends_with("reused bot comment") {
+                    let Some(line_end) = comment["originalLine"]
+                        .as_i64()
+                        .or(comment["line"].as_i64())
+                    else {
+                        continue;
+                    };
                     self.new_review_comments.push(ReviewComment {
                         comment: body.strip_prefix(MARKER).unwrap().to_string(),
                         line_start: comment["originalStartLine"]
                             .as_i64()
                             .or(comment["startLine"].as_i64())
                             .map(|i| i as u32),
-                        line_end: comment["originalLine"]
-                            .as_i64()
-                            .unwrap_or(comment["line"].as_i64().unwrap())
-                            as u32,
+                        line_end: line_end as u32,
                         path: comment["path"].as_str().unwrap().to_string(),
                     });
                     self.reused_comment_ids.push(comment_id);
@@ -220,6 +223,7 @@ async fn setup_and_run(lib_root: &Path, test_params: &TestParams) {
     if test_params.event_t == EventType::PullRequest
         && !test_params.no_token
         && !test_params.is_locked
+        && !test_params.is_draft
         && !test_params.is_closed
     {
         // paginated GraphQL query for review threads
@@ -318,6 +322,7 @@ async fn setup_and_run(lib_root: &Path, test_params: &TestParams) {
         && !test_params.bad_existing_comments
         && !test_params.no_token
         && !test_params.is_locked
+        && !test_params.is_draft
         && !test_params.is_closed
     {
         for id in &test_control_vars.outdated_comment_ids {
