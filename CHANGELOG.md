@@ -6,12 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 <!-- markdownlint-disable MD024 -->
 
+## [git-bot-feedback/v0.12.6] - 2026-12-11
+
+### <!-- 4 --> 🛠️ Fixed
+
+- Skip a new empty file in a diff by @shenxianpeng in [#180](https://github.com/2bndy5/git-bot-feedback/pull/180)
+- Handle file-level comments in GitHub PR review culling by @2bndy5 in [#182](https://github.com/2bndy5/git-bot-feedback/pull/182)
+
+[git-bot-feedback/v0.12.6]: https://github.com/2bndy5/git-bot-feedback/compare/git-bot-feedback/v0.12.5...git-bot-feedback/v0.12.6
+
+Full commit diff: [`git-bot-feedback/v0.12.5...git-bot-feedback/v0.12.6`][git-bot-feedback/v0.12.6]
+
 ## [git-bot-feedback/v0.12.5] - 2026-11-23
 
 ### <!-- 4 --> 🛠️ Fixed
 
 - Explain that a private project needs a token by @shenxianpeng in [#176](https://github.com/2bndy5/git-bot-feedback/pull/176)
 - Remove the request for changes when no concerns remain by @shenxianpeng in [#175](https://github.com/2bndy5/git-bot-feedback/pull/175)
+
+### <!-- 6 --> 📦 Dependency updates
+
+- Bump version to git-bot-feedback/v0.12.5 by @2bndy5 in [`fa7854b`](https://github.com/2bndy5/git-bot-feedback/commit/fa7854bf59a738ffdcf7f7d94b4ba43db325fc39)
 
 [git-bot-feedback/v0.12.5]: https://github.com/2bndy5/git-bot-feedback/compare/git-bot-feedback/v0.12.4...git-bot-feedback/v0.12.5
 
