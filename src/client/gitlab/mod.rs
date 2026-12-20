@@ -6,7 +6,7 @@
 use std::{env, path::PathBuf};
 
 use async_trait::async_trait;
-use chrono::Utc;
+use jiff::Timestamp;
 use reqwest::{Client, Url};
 
 use super::{ClientError, RestApiClient, RestApiRateLimitHeaders, same_origin_redirect_policy};
@@ -97,7 +97,7 @@ impl RestApiClient for GitlabApiClient {
         log::info!(
             target: "CI_LOG_GROUPING",
             "{ERASE_LINE}section_start:{}:{}[collapsed=true]\r{ERASE_LINE}{name}",
-            Utc::now().timestamp(),
+            Timestamp::now().as_second(),
             section_id(name)
         );
     }
@@ -109,7 +109,7 @@ impl RestApiClient for GitlabApiClient {
         log::info!(
             target: "CI_LOG_GROUPING",
             "{ERASE_LINE}section_end:{}:{}\r{ERASE_LINE}",
-            Utc::now().timestamp(),
+            Timestamp::now().as_second(),
             section_id(name)
         );
     }

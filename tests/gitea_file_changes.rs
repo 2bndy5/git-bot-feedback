@@ -1,5 +1,5 @@
 #![cfg(all(feature = "file-changes", feature = "gitea"))]
-use chrono::Utc;
+use jiff::Timestamp;
 mod common;
 use common::{EventType, logger_init};
 use mockito::Server;
@@ -79,7 +79,7 @@ async fn get_paginated_changes(lib_root: &Path, test_params: &TestParams) {
         }
     }
 
-    let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+    let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
     let asset_path = format!("{}/{ASSET_PATH}", lib_root.to_str().unwrap());
 
     env::set_current_dir(tmp.path()).unwrap();

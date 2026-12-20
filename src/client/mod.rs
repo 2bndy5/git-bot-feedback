@@ -7,7 +7,7 @@ use std::{
 };
 
 use async_trait::async_trait;
-use chrono::DateTime;
+use jiff::Timestamp;
 use reqwest::{Client, Method, Request, Response, Url, header::HeaderMap};
 
 use crate::{FileAnnotation, OutputVariable, RestClientError, ReviewOptions, ThreadCommentOptions};
@@ -362,8 +362,8 @@ pub trait RestApiClient {
                 }
                 if requests_remaining.is_some_and(|v| v <= 0) {
                     if let Some(reset_value) = response.headers().get(&rate_limit_headers.reset)
-                        && let Some(reset) =
-                            DateTime::from_timestamp(reset_value.to_str()?.parse::<i64>()?, 0)
+                        && let Ok(reset) =
+                            Timestamp::from_second(reset_value.to_str()?.parse::<i64>()?)
                     {
                         return Err(ClientError::RateLimitPrimary(reset));
                     }

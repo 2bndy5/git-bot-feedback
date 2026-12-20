@@ -1,11 +1,11 @@
 use std::env;
 
-use chrono::Utc;
 use git_bot_feedback::{
     FileAnnotation, OutputVariable, RestApiClient, RestApiRateLimitHeaders, RestClientError,
     ReviewOptions, ThreadCommentOptions,
     client::{LocalClient, init_client},
 };
+use jiff::Timestamp;
 use mockito::{Matcher, Server};
 use reqwest::{
     Client, Method, StatusCode,
@@ -38,7 +38,7 @@ async fn simulate_rate_limit(test_params: &RateLimitTestParams) {
 
     let mut server = Server::new_async().await;
     let client = Client::new();
-    let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+    let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
     let mut mock = server
         .mock("GET", "/")
         .match_body(Matcher::Any)

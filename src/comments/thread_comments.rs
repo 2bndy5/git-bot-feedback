@@ -143,7 +143,7 @@ mod test {
     #![allow(clippy::unwrap_used)]
 
     use super::{DEFAULT_MARKER, ThreadCommentOptions};
-    use chrono::NaiveDateTime;
+    use jiff::civil::DateTime;
 
     #[test]
     fn default_marker() {
@@ -159,7 +159,7 @@ mod test {
         .len();
         let datetime_end = DEFAULT_MARKER.len() - 5;
         let datetime_str = &DEFAULT_MARKER[datetime_start..datetime_end];
-        NaiveDateTime::parse_from_str(datetime_str, "%b-%d-%Y_%H-%M").unwrap();
+        DateTime::strptime("%b-%d-%Y_%H-%M", datetime_str).unwrap();
         assert_eq!(opts.mark_comment(), DEFAULT_MARKER);
         let comment = format!("{DEFAULT_MARKER}Some text data.");
         opts.comment = comment.clone();

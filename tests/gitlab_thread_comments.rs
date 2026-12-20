@@ -1,9 +1,9 @@
 #![cfg(feature = "gitlab")]
-use chrono::Utc;
 use git_bot_feedback::{
     CommentKind, CommentPolicy, OutputVariable, RestApiClient, RestClientError,
     ThreadCommentOptions, client::GitlabApiClient,
 };
+use jiff::Timestamp;
 use mockito::{Matcher, Mock, Server, ServerGuard};
 use serde_json::json;
 use std::env;
@@ -112,7 +112,7 @@ fn reject_unexpected_requests(server: &mut ServerGuard) -> Vec<Mock> {
 }
 
 fn mock_api(server: &mut ServerGuard, method: &str, path: &str) -> Mock {
-    let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+    let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
     server
         .mock(
             method,
@@ -240,7 +240,7 @@ async fn setup(test_params: &TestParams) {
                 .with_header(REMAINING_RATE_LIMIT_HEADER, "0")
                 .with_header(
                     RESET_RATE_LIMIT_HEADER,
-                    (Utc::now().timestamp() + 60).to_string().as_str(),
+                    (Timestamp::now().as_second() + 60).to_string().as_str(),
                 )
                 .create()
         } else {

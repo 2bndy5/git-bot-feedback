@@ -24,6 +24,7 @@ words:
   - gpgsign
   - hexdigit
   - hustcer
+  - jiff
   - manylinux
   - maturin
   - musllinux
@@ -53,6 +54,8 @@ words:
   - sccache
   - sdist
   - serde
+  - strftime
+  - strptime
   - splitn
   - startswith
   - staticmethod
