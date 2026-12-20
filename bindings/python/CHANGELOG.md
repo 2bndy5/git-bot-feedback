@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 <!-- markdownlint-disable MD024 -->
 
+## [git-bot-feedback-py/v0.6.7] - 2026-12-20
+
+### <!-- 4 --> 🛠️ Fixed
+
+- Migrate from chrono to jiff by @2bndy5 in [#184](https://github.com/2bndy5/git-bot-feedback/pull/184)
+
+### <!-- 6 --> 📦 Dependency updates
+
+- Bump version to git-bot-feedback/v0.12.7 by @2bndy5 in [`69d2ff7`](https://github.com/2bndy5/git-bot-feedback/commit/69d2ff7f86c634af6b11ec325ada1eb382e5e4a6)
+
+[git-bot-feedback-py/v0.6.7]: https://github.com/2bndy5/git-bot-feedback/compare/git-bot-feedback-py/v0.6.6...git-bot-feedback-py/v0.6.7
+
+Full commit diff: [`git-bot-feedback-py/v0.6.6...git-bot-feedback-py/v0.6.7`][git-bot-feedback-py/v0.6.7]
+
 ## [git-bot-feedback-py/v0.6.6] - 2026-12-11
 
 ### <!-- 4 --> 🛠️ Fixed
@@ -16,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### <!-- 6 --> 📦 Dependency updates
 
 - Bump version to git-bot-feedback/v0.12.6 by @2bndy5 in [`75c5a7a`](https://github.com/2bndy5/git-bot-feedback/commit/75c5a7ab1ffea9f610406191531bc783e312431c)
+- Bump version to git-bot-feedback-py/v0.6.6 by @2bndy5 in [`42e853e`](https://github.com/2bndy5/git-bot-feedback/commit/42e853ef73124c058ff9b5700cda67ceb68ad15c)
 
 [git-bot-feedback-py/v0.6.6]: https://github.com/2bndy5/git-bot-feedback/compare/git-bot-feedback-py/v0.6.5...git-bot-feedback-py/v0.6.6
 
