@@ -1,5 +1,5 @@
 #![cfg(all(feature = "file-changes", feature = "gitlab"))]
-use chrono::Utc;
+use jiff::Timestamp;
 mod common;
 use common::{EventType, logger_init, take_logs};
 use mockito::{Matcher, Mock, Server, ServerGuard};
@@ -139,7 +139,7 @@ async fn get_changes(
         client.is_pr_event(),
         test_params.event_t == EventType::PullRequest
     );
-    let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+    let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
 
     let mut mocks = reject_unexpected_requests(&mut server);
     if test_params.event_t == EventType::PullRequest {

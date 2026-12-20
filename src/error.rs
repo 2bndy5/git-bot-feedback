@@ -8,7 +8,7 @@ use pyo3::{
 #[cfg(feature = "file-changes")]
 use std::path::PathBuf;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use thiserror::Error;
 
 use crate::client::MAX_RETRIES;
@@ -97,7 +97,7 @@ pub enum RestClientError {
 
     /// Error related to exceeding REST API Rate limits with a known reset time.
     #[error("Primary Rate Limit exceeded; resets at {0}")]
-    RateLimitPrimary(DateTime<Utc>),
+    RateLimitPrimary(Timestamp),
 
     /// Error related to exhausting all retries after hitting REST API Rate limits.
     #[error("Rate Limit exceeded after all {MAX_RETRIES} retries exhausted")]

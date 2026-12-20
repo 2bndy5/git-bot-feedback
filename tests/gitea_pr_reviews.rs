@@ -1,9 +1,9 @@
 #![cfg(feature = "gitea")]
-use chrono::Utc;
 use git_bot_feedback::{
     RestApiClient, RestClientError, ReviewAction, ReviewComment, ReviewOptions,
     client::{GiteaApiClient, USER_AGENT},
 };
+use jiff::Timestamp;
 use mockito::{Matcher, Server};
 use std::{env, fs, io::Write, path::Path};
 use tempfile::{NamedTempFile, TempDir};
@@ -209,7 +209,7 @@ async fn setup_and_run(lib_root: &Path, test_params: &TestParams) {
         }
     }
 
-    let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+    let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
     let mut server = Server::new_async().await;
     unsafe {
         if test_params.forgejo {

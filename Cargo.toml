@@ -28,7 +28,7 @@ repository.workspace = true
 
 [dependencies]
 async-trait = "0.1.92"
-chrono = "0.4"
+jiff = "1.1"
 fast-glob = { version = "1.1", optional = true }
 log = "0.4"
 pyo3 = { workspace = true, optional = true }
@@ -47,7 +47,7 @@ tempfile = "3.27.0"
 reqwest = { workspace = true, features = ["default-tls"] }
 
 [build-dependencies]
-chrono = {version = "0.4", features = ["now"]}
+jiff = "1.1"
 
 [features]
 # feature that enables getting file changes

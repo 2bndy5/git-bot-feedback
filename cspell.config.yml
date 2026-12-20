@@ -24,6 +24,7 @@ words:
   - gpgsign
   - hexdigit
   - hustcer
+  - jiff
   - manylinux
   - maturin
   - musllinux

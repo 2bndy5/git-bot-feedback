@@ -1,9 +1,9 @@
 #![cfg(feature = "gitea")]
-use chrono::Utc;
 use git_bot_feedback::{
     CommentKind, CommentPolicy, RestApiClient, RestClientError, ThreadCommentOptions,
     client::GiteaApiClient,
 };
+use jiff::Timestamp;
 use mockito::{Matcher, Server};
 use std::{env, io::Write, path::Path};
 use tempfile::{NamedTempFile, TempDir};
@@ -92,7 +92,7 @@ async fn setup(lib_root: &Path, test_params: &TestParams) {
         }
     }
 
-    let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+    let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
     let asset_path = format!("{}/{MOCK_ASSETS_PATH}", lib_root.to_str().unwrap());
 
     let mut server = Server::new_async().await;

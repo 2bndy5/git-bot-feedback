@@ -1,5 +1,5 @@
 #![cfg(all(feature = "file-changes", feature = "github"))]
-use chrono::Utc;
+use jiff::Timestamp;
 mod common;
 use common::{EventType, logger_init, take_logs};
 use mockito::{Matcher, Server};
@@ -76,7 +76,7 @@ async fn get_paginated_changes(lib_root: &Path, test_params: &TestParams) {
         env::set_var("GITHUB_API_URL", server.url());
     }
 
-    let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+    let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
     let asset_path = format!(
         "{}/tests/assets/file_changes/github",
         lib_root.to_str().unwrap()
@@ -355,7 +355,7 @@ async fn get_pushed_changes(
     take_logs();
     let client = init_client().unwrap();
 
-    let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+    let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
     let is_compare_expected = params.before.is_some_and(|sha| sha == BEFORE);
     let mut compare_mock = server
         .mock(
@@ -745,7 +745,7 @@ async fn get_renamed_pr_changes(
             "changes": 0,
         },
     ]);
-    let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+    let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
     let mock = server
         .mock("GET", format!("/repos/{REPO}/pulls/{PR}/files").as_str())
         .match_query(Matcher::UrlEncoded("page".to_string(), "1".to_string()))

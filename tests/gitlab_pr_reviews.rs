@@ -1,9 +1,9 @@
 #![cfg(feature = "gitlab")]
-use chrono::Utc;
 use git_bot_feedback::{
     RestApiClient, RestClientError, ReviewAction, ReviewComment, ReviewOptions,
     client::{GitlabApiClient, USER_AGENT},
 };
+use jiff::Timestamp;
 use mockito::{Matcher, Mock, Server, ServerGuard};
 use serde_json::json;
 use std::env;
@@ -96,7 +96,7 @@ fn reject_unexpected_requests(server: &mut ServerGuard) -> Vec<Mock> {
 }
 
 fn mock_api(server: &mut ServerGuard, method: &str, path: &str) -> Mock {
-    let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+    let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
     server
         .mock(
             method,
@@ -764,7 +764,7 @@ async fn cull_without_concerns(graphql_status: Option<usize>, action: ReviewActi
             .create(),
     );
     if let Some(status) = graphql_status {
-        let reset_timestamp = (Utc::now().timestamp() + 60).to_string();
+        let reset_timestamp = (Timestamp::now().as_second() + 60).to_string();
         mocks.push(
             server
                 .mock("POST", "/api/graphql")
