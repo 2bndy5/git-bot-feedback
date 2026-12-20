@@ -54,6 +54,8 @@ words:
   - sccache
   - sdist
   - serde
+  - strftime
+  - strptime
   - splitn
   - startswith
   - staticmethod
